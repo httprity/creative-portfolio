@@ -124,6 +124,26 @@
   .acts svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
   .burst{position:absolute;left:50%;top:50%;font-size:90px;transform:translate(-50%,-50%) scale(0);pointer-events:none;animation:pop .8s ease forwards}
   @keyframes pop{30%{transform:translate(-50%,-50%) scale(1.15)}60%{transform:translate(-50%,-50%) scale(.95)}100%{transform:translate(-50%,-60%) scale(1);opacity:0}}
+  .post.ig .ph{padding:12px 14px}
+  .av.ring{background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);padding:2px;width:36px;height:36px}
+  .av.ring span{width:100%;height:100%;border-radius:50%;background:#C9302C;border:2px solid #fff;display:grid;place-items:center;font-size:12px}
+  .post.ig .pn{font-size:14px}.post.ig .pt{font-size:12px}
+  .post.ig .track{gap:0;padding:0;scroll-padding:0}
+  .post.ig .card{flex:0 0 100%;border:0;border-radius:0}
+  .post.ig .card .img{aspect-ratio:4/5}
+  .post.ig .counter{left:auto;right:12px}
+  .igbar{display:flex;align-items:center;gap:14px;padding:10px 14px 4px;position:relative}
+  .igbar button{display:grid}
+  .igbar svg{width:25px;height:25px;fill:none;stroke:#111;stroke-width:1.8;transition:transform .2s}
+  .igbar button:active svg{transform:scale(.85)}
+  .igbar .like.liked svg{fill:#ff3040;stroke:#ff3040;animation:beat .35s}
+  .igbar .save{margin-left:auto}.igbar .save.saved svg{fill:#111}
+  @keyframes beat{50%{transform:scale(1.25)}}
+  .igdots{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+  .igdots i{width:6px;height:6px;border-radius:50%;background:#c7c7c7;transition:.2s}
+  .igdots i.on{background:#0095f6}
+  .post.ig .cap{font-size:14px;padding:6px 14px 2px}
+  .igtime{font-size:11px;color:#8e8e8e;padding:2px 14px 14px;text-transform:uppercase;letter-spacing:.02em}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;transition:.35s;z-index:60}
   .toast.on{transform:translate(-50%,0)}
 
@@ -132,6 +152,7 @@
   .modal.on{opacity:1;pointer-events:auto}
   .modal .inner{width:min(560px,100%);max-height:100%;overflow:auto;border-radius:12px;transform:translateY(20px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
   .modal.on .inner{transform:none}
+  .modal .inner:has(.ig){width:min(470px,100%,calc((100vh - 230px) * .8))}
   .close{position:fixed;top:16px;right:16px;width:42px;height:42px;border-radius:50%;background:#fff;font-size:20px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
   .hint{color:#fff;text-align:center;font:12px "JetBrains Mono",monospace;margin-top:10px;opacity:.85}
 
@@ -218,6 +239,12 @@ const PROJECTS = [
     caption:"Move through life a little <b>lighter</b> 🌿 A calm, human website for therapists and wellness practices.",
     url:"serene.themex.io", cta:"Book now",
     slides:[["serene-carousel-1.jpg","Move through life a little lighter"],["serene-carousel-2.jpg","Six services, one gentle grid"],["serene-carousel-3.jpg","Three soft steps"],["serene-carousel-4.jpg","You deserve a softer way forward"]] },
+  { id:"offduty-uniform", name:"The Off-Duty Edit", tag:"Fashion campaign · Instagram", color:"#C9302C", time:"3d", ig:true, handle:"atelieroffduty",
+    caption:"If your closet is full but you still have nothing to wear… 👀 Meet the off-duty uniform: twelve pieces designed to work together, every single day.",
+    slides:[["offduty-uniform-1.jpg","But you still have nothing to wear"],["offduty-uniform-2.jpg","Most closets are built on trends"],["offduty-uniform-3.jpg","What do you actually reach for every week?"],["offduty-uniform-4.jpg","You need the right ones"],["offduty-uniform-5.jpg","Meet the off-duty edit uniform"]] },
+  { id:"offduty-drop", name:"Off-Duty New Drop", tag:"Fashion launch · Instagram", color:"#6E8FB8", time:"6d", ig:true, handle:"atelieroffduty",
+    caption:"New drop just landed 🛍️ The Off-Duty Edit is live. Swipe before your size is gone.",
+    slides:[["offduty-drop-1.jpg","New drop just landed"],["offduty-drop-2.jpg","Main character energy"],["offduty-drop-3.jpg","Add to cart"],["offduty-drop-4.jpg","Your cart misses you"]] },
 ];
 
 const $ = s => document.querySelector(s);
@@ -233,17 +260,40 @@ $("#folders").innerHTML = PROJECTS.map(p => `
       <div class="front"><span class="chip">${p.slides.length} slides</span><span class="chip">open ↗</span></div>
     </div>
     <div class="fname">${p.name}</div>
-    <div class="fmeta">${p.tag}</div>
+    <div class="fmeta">${p.tag}${p.ig?"":" · Facebook"}</div>
   </button>`).join("");
 
 const likes = {};
 const icon = {
   like:'<svg viewBox="0 0 24 24"><path d="M7 10v11H3V10zm0 0 4-8c1.7 0 3 1.3 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>',
   comment:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+  send:'<svg viewBox="0 0 24 24"><path d="M22 3 11 13M22 3l-7 18-4-8-8-4z"/></svg>',
+  save:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>',
   share:'<svg viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4c-5 0-8 1.5-11 5 1-5 4-10 11-11z"/></svg>'
 };
 
+function igHTML(p){
+  return `<article class="post ig" data-id="${p.id}">
+    <div class="ph"><div class="av ring"><span>Ao</span></div>
+      <div><div class="pn">${p.handle}</div><div class="pt">Original audio</div></div><span class="dots3">···</span></div>
+    <div class="track-wrap">
+      <span class="counter">1 / ${p.slides.length}</span>
+      <button class="arrow l" hidden aria-label="Previous slide">‹</button>
+      <div class="track">${p.slides.map(([src,h],i)=>`
+        <div class="card"><div class="img"><img src="${src}" alt="${p.name} slide ${i+1}: ${h}" loading="lazy" draggable="false"></div></div>`).join("")}
+      </div>
+      <button class="arrow r" aria-label="Next slide">›</button>
+    </div>
+    <div class="igbar"><button class="like" aria-label="Like">${icon.heart}</button><button class="cmt" aria-label="Comment">${icon.comment}</button><button class="shr" aria-label="Share">${icon.send}</button>
+      <div class="igdots">${p.slides.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div><button class="save" aria-label="Save">${icon.save}</button></div>
+    <p class="cap"><b>${p.handle}</b> ${p.caption}</p>
+    <p class="igtime">${p.time} ago</p>
+  </article>`;
+}
+
 function postHTML(p){
+  if(p.ig) return igHTML(p);
   const n = likes[p.id] ?? (80 + p.name.length * 17);
   return `<article class="post" data-id="${p.id}">
     <div class="ph"><div class="av">Tx<i></i></div>
@@ -266,9 +316,11 @@ function wire(post){
   const p = PROJECTS.find(x=>x.id===post.dataset.id);
   const track = post.querySelector(".track"), l = post.querySelector(".arrow.l"), r = post.querySelector(".arrow.r"), ctr = post.querySelector(".counter");
   const cards = [...track.children];
-  const step = () => cards[0].offsetWidth + 8;
+  const gap = parseFloat(getComputedStyle(track).columnGap)||0;
+  const step = () => cards[0].offsetWidth + gap;
+  const dots = [...post.querySelectorAll(".igdots i")];
   const idx = () => Math.round(track.scrollLeft / step());
-  const update = () => { const i = Math.min(idx(), cards.length-1); ctr.textContent = `${i+1} / ${cards.length}`;
+  const update = () => { const i = Math.min(idx(), cards.length-1); ctr.textContent = `${i+1} / ${cards.length}`; dots.forEach((d,k)=>d.classList.toggle("on",k===i));
     l.hidden = track.scrollLeft < 10; r.hidden = track.scrollLeft > track.scrollWidth - track.clientWidth - 10; };
   track.addEventListener("scroll", update, {passive:true});
   l.onclick = () => track.scrollBy({left:-step(), behavior:"smooth"});
@@ -288,6 +340,7 @@ function wire(post){
   const likeBtn = post.querySelector(".like");
   if(likes[p.id+"_on"]) likeBtn.classList.add("liked");
   likeBtn.onclick = () => setLike(post,p,!likeBtn.classList.contains("liked"));
+  const sv=post.querySelector(".save"); if(sv) sv.onclick=()=>{sv.classList.toggle("saved");toast(sv.classList.contains("saved")?"Saved to your collection 🔖":"Removed from saved");};
   post.querySelector(".cmt").onclick = () => toast("Comments are where clients say “send me the link” 💬");
   post.querySelector(".shr").onclick = async () => { const u = location.href.split("#")[0]+"#"+p.id;
     try{ await navigator.clipboard.writeText(u); toast("Link copied 🔗"); }catch{ toast(u); } };
