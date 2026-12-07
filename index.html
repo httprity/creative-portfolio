@@ -14,7 +14,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  .wrap{max-width:720px;margin:0 auto;padding:28px 24px 0;position:relative}
+  .wrap{max-width:1200px;margin:0 auto;padding:28px clamp(20px,4vw,56px) 0;position:relative}
   .mono{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);line-height:1.6}
   button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
@@ -31,11 +31,11 @@
 
   /* hero */
   .hero{margin-top:36px}
-  h1{font-size:clamp(48px,10vw,80px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--blue);margin-top:36px}
+  h1{font-size:clamp(48px,9vw,120px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--blue);margin-top:36px}
   .swipe{color:var(--blue);display:inline-block;animation:nudge 2.6s ease-in-out infinite}
   @keyframes nudge{0%,60%,100%{transform:translateX(0)}70%{transform:translateX(-10px)}80%{transform:translateX(4px)}}
   .lead{font-size:20px;font-weight:500;margin-top:18px}
-  .body{color:#4a4e55;font-size:15px;line-height:1.75;margin-top:22px;max-width:560px}
+  .body{color:#4a4e55;font-size:clamp(15px,1.3vw,18px);line-height:1.75;margin-top:22px;max-width:640px}
   .hl{background:var(--lime);padding:0 4px;border-radius:3px;color:var(--ink)}
 
   /* section label */
@@ -45,6 +45,8 @@
 
   /* folders */
   .folders{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 22px}
+  @media (min-width:1000px){.folders{grid-template-columns:repeat(4,1fr);gap:40px 28px}}
+  .feed{max-width:640px;margin:0 auto}
   .folder{text-align:left;display:block}
   .fbox{position:relative;aspect-ratio:1.25;border-radius:14px;background:var(--c);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
   .fbox::before{content:"";position:absolute;left:0;top:-9px;width:38%;height:22px;background:var(--c);border-radius:10px 10px 0 0;filter:brightness(.92)}
