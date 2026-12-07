@@ -176,6 +176,25 @@
   .links{display:flex;gap:22px;margin-top:22px;font-size:15px;font-weight:500}
   .links a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--lime),var(--lime)) 0 100%/0 40% no-repeat;transition:background-size .3s}
   .links a:hover{background-size:100% 40%}
+  /* resume note: lime paper slip with a folded corner and a paper clip */
+  .note{position:relative;display:inline-flex;flex-direction:column;gap:4px;margin-top:34px;padding:18px 44px 16px 20px;
+    color:var(--ink);text-decoration:none;transform:rotate(-3deg);transform-origin:20% 0;transition:transform .45s cubic-bezier(.2,.8,.2,1);
+    background:linear-gradient(225deg,transparent 18px,var(--lime) 18px);border-radius:4px;
+    filter:drop-shadow(0 8px 14px rgba(0,0,0,.12))}
+  .note::before{content:"";position:absolute;right:0;top:0;width:25px;height:25px;border-radius:0 0 0 5px;
+    background:linear-gradient(45deg,#9fc400 50%,transparent 50%)}
+  .note::after{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(17,18,20,.25);border-radius:3px;pointer-events:none;
+    clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+  .note .clip{position:absolute;left:24px;top:-20px;width:14px;color:var(--blue);transition:transform .45s}
+  .note .tag{font:500 11px "JetBrains Mono",monospace;color:#3d4a00;padding-left:22px}
+  .note strong{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .note .sub{font:12px "JetBrains Mono",monospace;color:#3d4a00;display:flex;align-items:center;gap:8px}
+  .note em{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px}
+  .note:hover{transform:rotate(0) translateY(-4px)}
+  .note:hover .clip{transform:rotate(-12deg) translateY(-2px)}
+  .note:hover em{animation:drop .7s ease infinite}
+  .note:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+  @keyframes drop{50%{transform:translateY(3px)}}
   .ground{height:70px;position:relative}
   .tree{position:absolute;right:30px;bottom:0;width:70px;image-rendering:pixelated}
   .bird{position:absolute;left:38%;bottom:0;width:34px;image-rendering:pixelated;animation:hop 3s infinite}
@@ -214,6 +233,12 @@
       <a href="https://www.instagram.com/httprity" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/httprity" target="_blank" rel="noopener">Facebook</a>
     </div>
+    <a class="note" href="Samprity_Haque_CV.pdf" download="Samprity_Haque_CV.pdf" aria-label="Download resume (PDF)">
+      <svg class="clip" viewBox="0 0 20 44" aria-hidden="true"><path d="M6 30V9a4 4 0 0 1 8 0v24a7 7 0 0 1-14 0V12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span class="tag">PDF · 1 file</span>
+      <strong>Grab my resume</strong>
+      <span class="sub">Samprity_Haque_CV.pdf <em>↓</em></span>
+    </a>
     <div class="ground">
       <svg class="bird" viewBox="0 0 10 9" shape-rendering="crispEdges"><path fill="#7a5230" d="M2 2h5v1h1v1h2v1H8v2H6v1H3V7H2V6H0V5h2z"/><path fill="#111" d="M6 3h1v1H6z"/><path fill="#f5a524" d="M8 4h2v1H8z"/><path fill="#c9925d" d="M3 5h3v1H3z"/></svg>
       <svg class="tree" viewBox="0 0 14 18" shape-rendering="crispEdges"><path fill="#7a5230" d="M6 11h2v7H6z"/><path fill="#3e9b3e" d="M4 1h6v1h2v2h1v5h-1v2h-2v1H4v-1H2V9H1V4h1V2h2z"/><path fill="#5fc25f" d="M4 3h3v1h1v2H6V5H4zM9 6h2v2H9z"/></svg>
