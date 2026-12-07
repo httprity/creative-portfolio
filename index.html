@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samprity Haque · Creative Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0768EA; --lime:#C6F705; --ink:#111214; --muted:#6b6f76; --line:#e7e8eb;
+    --bg:#ffffff; --fb:#f0f2f5; --fbblue:#0866FF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 24px 0;position:relative}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);line-height:1.6}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  /* toggle */
+  .toggle{display:inline-flex;background:#f1f2f4;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .toggle button{font-size:12px;font-weight:500;padding:6px 14px;border-radius:999px;color:var(--muted);transition:.25s}
+  .toggle button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+  /* pixel clouds */
+  .cloud{position:absolute;image-rendering:pixelated;pointer-events:none}
+  .c1{right:10px;top:18px;width:96px;animation:drift 9s ease-in-out infinite}
+  .c2{right:96px;top:62px;width:58px;animation:drift 7s ease-in-out infinite reverse}
+  @keyframes drift{50%{transform:translateX(-14px)}}
+
+  /* hero */
+  .hero{margin-top:36px}
+  h1{font-size:clamp(48px,10vw,80px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--blue);margin-top:36px}
+  .swipe{color:var(--blue);display:inline-block;animation:nudge 2.6s ease-in-out infinite}
+  @keyframes nudge{0%,60%,100%{transform:translateX(0)}70%{transform:translateX(-10px)}80%{transform:translateX(4px)}}
+  .lead{font-size:20px;font-weight:500;margin-top:18px}
+  .body{color:#4a4e55;font-size:15px;line-height:1.75;margin-top:22px;max-width:560px}
+  .hl{background:var(--lime);padding:0 4px;border-radius:3px;color:var(--ink)}
+
+  /* section label */
+  .label{margin:72px 0 18px;display:flex;align-items:center;gap:10px}
+  .label h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+  .label .mono{font-size:12px}
+
+  /* folders */
+  .folders{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 22px}
+  .folder{text-align:left;display:block}
+  .fbox{position:relative;aspect-ratio:1.25;border-radius:14px;background:var(--c);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .fbox::before{content:"";position:absolute;left:0;top:-9px;width:38%;height:22px;background:var(--c);border-radius:10px 10px 0 0;filter:brightness(.92)}
+  .fbox .back{position:absolute;inset:0;border-radius:14px;background:var(--c);filter:brightness(.88)}
+  .sheet{position:absolute;left:12%;right:12%;top:9%;aspect-ratio:1;max-height:78%;border-radius:6px;overflow:hidden;
+    background:#fff;border:4px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .sheet img{width:100%;height:100%;object-fit:cover;display:block}
+  .sheet.s1{transform:rotate(-6deg) translateX(-6%)}
+  .sheet.s2{transform:rotate(5deg) translateX(6%)}
+  .sheet.s3{transform:rotate(-1deg)}
+  .front{position:absolute;left:0;right:0;bottom:0;height:46%;border-radius:4px 4px 14px 14px;background:var(--c);
+    box-shadow:0 -4px 12px rgba(0,0,0,.08);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px}
+  .chip{font-family:"JetBrains Mono",monospace;font-size:11px;background:rgba(255,255,255,.9);color:var(--ink);padding:3px 9px;border-radius:999px}
+  .folder:hover .fbox{transform:translateY(-4px)}
+  .folder:hover .s1{transform:rotate(-14deg) translate(-22%,-14%)}
+  .folder:hover .s2{transform:rotate(12deg) translate(22%,-14%)}
+  .folder:hover .s3{transform:rotate(-2deg) translateY(-18%)}
+  .folder:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:14px}
+  .fname{font-weight:600;font-size:15px;margin-top:14px}
+  .fmeta{font-size:12px;color:var(--muted)}
+
+  /* facebook post */
+  .feed{display:none;background:var(--fb);border-radius:20px;padding:18px;flex-direction:column;gap:18px}
+  .feed.on{display:flex}
+  .folders.off{display:none}
+  .post{background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.12);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#050505}
+  .ph{display:flex;align-items:center;gap:9px;padding:12px 16px 8px}
+  .av{width:40px;height:40px;border-radius:50%;background:#0b0b0f;display:grid;place-items:center;color:#fff;font:600 14px "Bricolage Grotesque";position:relative;flex:none}
+  .av i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid #fff}
+  .pn{font-weight:600;font-size:15px}
+  .pt{font-size:13px;color:#65676b}
+  .dots3{margin-left:auto;color:#65676b;font-size:20px;letter-spacing:1px}
+  .cap{padding:0 16px 12px;font-size:15px;line-height:1.35}
+  .cap b{font-weight:600}
+  .track-wrap{position:relative}
+  .track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px;scrollbar-width:none;scroll-padding:16px}
+  .track::-webkit-scrollbar{display:none}
+  .card{flex:0 0 82%;scroll-snap-align:start;border:1px solid #dadde1;border-radius:8px;overflow:hidden;background:#fff}
+  .card .img{position:relative;aspect-ratio:1;background:#eee;cursor:zoom-in}
+  .card img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+  .card .ft{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f7f8fa;border-top:1px solid #e4e6eb}
+  .card .ft div{flex:1;min-width:0}
+  .card .ft small{display:block;font-size:12px;color:#65676b;text-transform:uppercase;letter-spacing:.02em}
+  .card .ft strong{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .ft span{background:#e4e6eb;font-size:14px;font-weight:600;padding:7px 12px;border-radius:6px;white-space:nowrap}
+  .arrow{position:absolute;top:40%;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);
+    display:grid;place-items:center;font-size:18px;transition:opacity .2s,transform .2s;z-index:2}
+  .arrow:hover{transform:scale(1.08)}
+  .arrow.l{left:8px}.arrow.r{right:8px}
+  .arrow[hidden]{display:grid;opacity:0;pointer-events:none}
+  .counter{position:absolute;left:26px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 9px;border-radius:999px;z-index:2}
+  .stats{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:15px;color:#65676b}
+  .rx{display:flex;align-items:center;gap:6px}
+  .rx .e{display:flex}
+  .rx .e span{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;border:2px solid #fff;margin-left:-4px}
+  .rx .e span:first-child{margin-left:0}
+  .acts{display:flex;border-top:1px solid #ced0d4;margin:12px 16px 0;padding:4px 0}
+  .acts button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px;border-radius:6px;color:#65676b;font-weight:600;font-size:15px;font-family:inherit}
+  .acts button:hover{background:#f2f2f2}
+  .acts button.liked{color:var(--fbblue)}
+  .acts button.liked svg{fill:var(--fbblue)}
+  .acts svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+  .burst{position:absolute;left:50%;top:50%;font-size:90px;transform:translate(-50%,-50%) scale(0);pointer-events:none;animation:pop .8s ease forwards}
+  @keyframes pop{30%{transform:translate(-50%,-50%) scale(1.15)}60%{transform:translate(-50%,-50%) scale(.95)}100%{transform:translate(-50%,-60%) scale(1);opacity:0}}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;transition:.35s;z-index:60}
+  .toast.on{transform:translate(-50%,0)}
+
+  /* modal */
+  .modal{position:fixed;inset:0;background:rgba(17,18,20,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+  .modal.on{opacity:1;pointer-events:auto}
+  .modal .inner{width:min(560px,100%);max-height:100%;overflow:auto;border-radius:12px;transform:translateY(20px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .modal.on .inner{transform:none}
+  .close{position:fixed;top:16px;right:16px;width:42px;height:42px;border-radius:50%;background:#fff;font-size:20px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .hint{color:#fff;text-align:center;font:12px "JetBrains Mono",monospace;margin-top:10px;opacity:.85}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:grid;place-items:center;z-index:70;opacity:0;pointer-events:none;transition:.25s}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:min(92vw,92vh);max-height:92vh;border-radius:6px}
+
+  /* cta */
+  .cta{margin-top:96px;padding-bottom:40px;position:relative}
+  .live{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .live i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.3}}
+  .cta h3{font-size:clamp(40px,8vw,64px);font-weight:700;letter-spacing:-.05em;line-height:1.02;margin-top:14px}
+  .links{display:flex;gap:22px;margin-top:22px;font-size:15px;font-weight:500}
+  .links a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--lime),var(--lime)) 0 100%/0 40% no-repeat;transition:background-size .3s}
+  .links a:hover{background-size:100% 40%}
+  .ground{height:70px;position:relative}
+  .tree{position:absolute;right:30px;bottom:0;width:70px;image-rendering:pixelated}
+  .bird{position:absolute;left:38%;bottom:0;width:34px;image-rendering:pixelated;animation:hop 3s infinite}
+  @keyframes hop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-12px)}86%{transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (max-width:520px){.folders{gap:28px 14px}.feed{padding:10px;margin:0 -14px;border-radius:0}.card{flex-basis:86%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- pixel clouds -->
+  <svg class="cloud c1" viewBox="0 0 24 12" shape-rendering="crispEdges"><path fill="#bfe0ff" stroke="#5aa7ef" stroke-width=".5" d="M7 4h2V2h6v1h2v2h2v1h2v4H3V7h2V5h2z"/></svg>
+  <svg class="cloud c2" viewBox="0 0 24 12" shape-rendering="crispEdges"><path fill="#bfe0ff" stroke="#5aa7ef" stroke-width=".6" d="M6 5h3V3h6v2h4v2h2v3H3V8h3z"/></svg>
+
+  <div class="toggle" role="tablist" aria-label="View">
+    <button class="on" data-view="grid" role="tab" aria-selected="true">Folders</button>
+    <button data-view="feed" role="tab" aria-selected="false">Feed</button>
+  </div>
+
+  <section class="hero">
+    <p class="mono">Creative Designer<br>Dhaka, Bangladesh · open to work</p>
+    <h1>Samprity<br>Haque</h1>
+    <p class="body">I'm a <span class="hl">creative designer</span> who loves exploring ideas and turning them into visuals. I'm drawn to good design, interesting stories, and experimenting with different creative directions.</p>
+  </section>
+
+  <div class="label"><h2>The work</h2><span class="mono" id="count"></span></div>
+  <div class="folders" id="folders"></div>
+  <div class="feed" id="feed"></div>
+
+  <section class="cta">
+    <div class="live"><i></i>Open to work · Dhaka, Bangladesh</div>
+    <h3>Let's make people stop scrolling.</h3>
+    <div class="links">
+      <a href="mailto:haquesamprity4@gmail.com">Email</a>
+      <a href="https://www.instagram.com/httprity" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/httprity" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div class="ground">
+      <svg class="bird" viewBox="0 0 10 9" shape-rendering="crispEdges"><path fill="#7a5230" d="M2 2h5v1h1v1h2v1H8v2H6v1H3V7H2V6H0V5h2z"/><path fill="#111" d="M6 3h1v1H6z"/><path fill="#f5a524" d="M8 4h2v1H8z"/><path fill="#c9925d" d="M3 5h3v1H3z"/></svg>
+      <svg class="tree" viewBox="0 0 14 18" shape-rendering="crispEdges"><path fill="#7a5230" d="M6 11h2v7H6z"/><path fill="#3e9b3e" d="M4 1h6v1h2v2h1v5h-1v2h-2v1H4v-1H2V9H1V4h1V2h2z"/><path fill="#5fc25f" d="M4 3h3v1h1v2H6V5H4zM9 6h2v2H9z"/></svg>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <button class="close" aria-label="Close">✕</button>
+  <div class="inner" id="modalInner"></div>
+</div>
+<div class="lb" id="lb"><img alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PROJECTS = [
+  { id:"cravial", name:"Cravial", tag:"Restaurant website", color:"#E2483D", time:"2d",
+    caption:"Can a website make you <b>hungry</b>? 🍔 We think so. Meet Cravial, a restaurant site built to make you crave.",
+    url:"cravial.themex.io", cta:"Order now",
+    slides:[["01-cravial-intention.png","Can a website make you hungry?"],["02-cravial-visual-language.png","We eat with our eyes first"],["03-cravial-website-experience.png","Something delicious on every screen"],["04-cravial-served-together.png","Good food. Good design."]] },
+  { id:"mayfield", name:"Mayfield", tag:"Real estate website", color:"#F08A3C", time:"5d",
+    caption:"What makes a house feel like <b>home</b>? 🏡 Mayfield lets the architecture do the talking.",
+    url:"mayfield.themex.io", cta:"Learn more",
+    slides:[["01-intention.png","What makes a house feel like home?"],["02-architecture.png","We let the architecture do the talking"],["03-property-details.png","The details matter, too"],["04-outcome.png","Good homes deserve a good first impression"]] },
+  { id:"briefly", name:"Briefly", tag:"News website", color:"#F4C21B", time:"1w",
+    caption:"What if reading online felt like reading a <b>newspaper</b> again? 📰 Six slides on how Briefly brings print back.",
+    url:"briefly.themex.io", cta:"Read more",
+    slides:[["01-opening.png","What if reading online felt like a newspaper?"],["02-intention.png","We wanted to bring back a familiar feeling"],["03-visual-decisions.png","Even the little details had a purpose"],["04-interaction.png","We made highlighting part of the experience"],["05-design-tradeoff.png","We kept the character, not the clutter"],["06-outcome.png","An old feeling in a new format"]] },
+  { id:"serene", name:"Serene", tag:"Therapy & wellness website", color:"#3E8E5E", time:"2w",
+    caption:"Move through life a little <b>lighter</b> 🌿 A calm, human website for therapists and wellness practices.",
+    url:"serene.themex.io", cta:"Book now",
+    slides:[["serene-carousel-1.jpg","Move through life a little lighter"],["serene-carousel-2.jpg","Six services, one gentle grid"],["serene-carousel-3.jpg","Three soft steps"],["serene-carousel-4.jpg","You deserve a softer way forward"]] },
+];
+
+const $ = s => document.querySelector(s);
+$("#count").textContent = `${PROJECTS.length} carousels · ${PROJECTS.reduce((a,p)=>a+p.slides.length,0)} slides`;
+
+// folders
+$("#folders").innerHTML = PROJECTS.map(p => `
+  <button class="folder" data-id="${p.id}" style="--c:${p.color}" aria-label="Open ${p.name} carousel">
+    <div class="fbox"><div class="back"></div>
+      <div class="sheet s1"><img src="${p.slides[1][0]}" alt="" loading="lazy"></div>
+      <div class="sheet s2"><img src="${p.slides[2][0]}" alt="" loading="lazy"></div>
+      <div class="sheet s3"><img src="${p.slides[0][0]}" alt="" loading="lazy"></div>
+      <div class="front"><span class="chip">${p.slides.length} slides</span><span class="chip">open ↗</span></div>
+    </div>
+    <div class="fname">${p.name}</div>
+    <div class="fmeta">${p.tag}</div>
+  </button>`).join("");
+
+const likes = {};
+const icon = {
+  like:'<svg viewBox="0 0 24 24"><path d="M7 10v11H3V10zm0 0 4-8c1.7 0 3 1.3 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>',
+  comment:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4c-5 0-8 1.5-11 5 1-5 4-10 11-11z"/></svg>'
+};
+
+function postHTML(p){
+  const n = likes[p.id] ?? (80 + p.name.length * 17);
+  return `<article class="post" data-id="${p.id}">
+    <div class="ph"><div class="av">Tx<i></i></div>
+      <div><div class="pn">ThemeX</div><div class="pt">${p.time} · 🌐</div></div><span class="dots3">···</span></div>
+    <p class="cap">${p.caption}</p>
+    <div class="track-wrap">
+      <span class="counter">1 / ${p.slides.length}</span>
+      <button class="arrow l" hidden aria-label="Previous slide">‹</button>
+      <div class="track">${p.slides.map(([src,h],i)=>`
+        <div class="card"><div class="img"><img src="${src}" alt="${p.name} slide ${i+1}: ${h}" loading="lazy" draggable="false"></div>
+          <div class="ft"><div><small>${p.url}</small><strong>${h}</strong></div><span>${p.cta}</span></div></div>`).join("")}
+      </div>
+      <button class="arrow r" aria-label="Next slide">›</button>
+    </div>
+    <div class="acts"><button class="like">${icon.like}Like</button><button class="cmt">${icon.comment}Comment</button><button class="shr">${icon.share}Share</button></div>
+  </article>`;
+}
+
+function wire(post){
+  const p = PROJECTS.find(x=>x.id===post.dataset.id);
+  const track = post.querySelector(".track"), l = post.querySelector(".arrow.l"), r = post.querySelector(".arrow.r"), ctr = post.querySelector(".counter");
+  const cards = [...track.children];
+  const step = () => cards[0].offsetWidth + 8;
+  const idx = () => Math.round(track.scrollLeft / step());
+  const update = () => { const i = Math.min(idx(), cards.length-1); ctr.textContent = `${i+1} / ${cards.length}`;
+    l.hidden = track.scrollLeft < 10; r.hidden = track.scrollLeft > track.scrollWidth - track.clientWidth - 10; };
+  track.addEventListener("scroll", update, {passive:true});
+  l.onclick = () => track.scrollBy({left:-step(), behavior:"smooth"});
+  r.onclick = () => track.scrollBy({left: step(), behavior:"smooth"});
+  post._go = d => (d>0?r:l).click();
+  // drag to swipe on desktop
+  let down=false,sx=0,sl=0,moved=false;
+  track.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse")return; down=true;moved=false;sx=e.clientX;sl=track.scrollLeft;track.style.scrollSnapType="none"; });
+  addEventListener("pointermove",e=>{ if(!down)return; if(Math.abs(e.clientX-sx)>5)moved=true; track.scrollLeft=sl-(e.clientX-sx); });
+  addEventListener("pointerup",()=>{ if(!down)return; down=false; track.style.scrollSnapType=""; track.scrollTo({left:Math.round(track.scrollLeft/step())*step(),behavior:"smooth"}); });
+  // click = lightbox, double click = like
+  let t;
+  cards.forEach(c=>{ const box=c.querySelector(".img");
+    box.addEventListener("click",()=>{ if(moved)return; clearTimeout(t); t=setTimeout(()=>openLB(box.querySelector("img").src),250); });
+    box.addEventListener("dblclick",()=>{ clearTimeout(t); setLike(post,p,true); const b=document.createElement("span"); b.className="burst"; b.textContent="❤️"; box.appendChild(b); setTimeout(()=>b.remove(),800); });
+  });
+  const likeBtn = post.querySelector(".like");
+  if(likes[p.id+"_on"]) likeBtn.classList.add("liked");
+  likeBtn.onclick = () => setLike(post,p,!likeBtn.classList.contains("liked"));
+  post.querySelector(".cmt").onclick = () => toast("Comments are where clients say “send me the link” 💬");
+  post.querySelector(".shr").onclick = async () => { const u = location.href.split("#")[0]+"#"+p.id;
+    try{ await navigator.clipboard.writeText(u); toast("Link copied 🔗"); }catch{ toast(u); } };
+  update();
+}
+
+function setLike(post,p,on){
+  const base = likes[p.id] ?? (80 + p.name.length*17);
+  const was = !!likes[p.id+"_on"];
+  if(on===was) return;
+  likes[p.id] = base + (on?1:-1); likes[p.id+"_on"] = on;
+  document.querySelectorAll(`.post[data-id="${p.id}"]`).forEach(el=>{
+    el.querySelector(".like").classList.toggle("liked",on); });
+}
+
+// feed view
+function renderFeed(){ $("#feed").innerHTML = PROJECTS.map(postHTML).join(""); document.querySelectorAll("#feed .post").forEach(wire); }
+renderFeed();
+
+document.querySelectorAll(".toggle button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".toggle button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});
+  const feed = b.dataset.view==="feed";
+  $("#feed").classList.toggle("on",feed); $("#folders").classList.toggle("off",feed);
+  if(feed) document.querySelectorAll("#feed .post").forEach(el=>el.querySelector(".track").dispatchEvent(new Event("scroll")));
+});
+
+// modal
+const modal = $("#modal"), inner = $("#modalInner");
+let current = null;
+function openPost(id){
+  const p = PROJECTS.find(x=>x.id===id); if(!p) return;
+  inner.innerHTML = postHTML(p) + `<p class="hint">← → to swipe · double-click to like · esc to close</p>`;
+  current = inner.querySelector(".post"); wire(current);
+  modal.classList.add("on"); modal.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
+  history.replaceState(null,"","#"+id);
+  modal.querySelector(".close").focus();
+}
+function closePost(){ modal.classList.remove("on"); modal.setAttribute("aria-hidden","true"); document.body.style.overflow=""; current=null; history.replaceState(null,"",location.pathname); }
+document.querySelectorAll(".folder").forEach(f=>f.onclick=()=>openPost(f.dataset.id));
+modal.querySelector(".close").onclick = closePost;
+modal.addEventListener("click",e=>{ if(e.target===modal) closePost(); });
+
+// lightbox
+const lb = $("#lb");
+function openLB(src){ lb.querySelector("img").src = src; lb.classList.add("on"); }
+lb.onclick = () => lb.classList.remove("on");
+
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ if(lb.classList.contains("on")) lb.classList.remove("on"); else if(current) closePost(); }
+  if(current && !lb.classList.contains("on") && (e.key==="ArrowRight"||e.key==="ArrowLeft")) current._go(e.key==="ArrowRight"?1:-1);
+});
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2200); }
+
+if(location.hash) openPost(location.hash.slice(1));
+</script>
+</body>
+</html>
