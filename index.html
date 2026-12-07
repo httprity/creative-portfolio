@@ -38,12 +38,11 @@
   .body{color:#4a4e55;font-size:clamp(15px,1.3vw,18px);line-height:1.75;margin-top:22px;max-width:640px}
   .hl{background:var(--lime);padding:0 4px;border-radius:3px;color:var(--ink)}
 
-  .resume{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:8px 8px 8px 20px;border-radius:999px;
-    background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:15px;transition:transform .25s,background .25s}
-  .resume b{width:32px;height:32px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:16px;transition:transform .3s}
-  .resume:hover{background:var(--blue);transform:translateY(-2px)}
-  .resume:hover b{transform:translateY(3px)}
-  .resume:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .namerow{display:flex;align-items:flex-end;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
+  .hero-note{margin:0 0 14px;transform:rotate(4deg);transform-origin:50% 0}
+  .hero-note .clip{left:auto;right:42px}
+  .hero-note .tag{padding-left:0}
+  @media (max-width:640px){.hero-note{margin-top:8px}}
   /* section label */
   .label{margin:72px 0 18px;display:flex;align-items:center;gap:10px}
   .label h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
@@ -216,9 +215,16 @@
 
   <section class="hero">
     <p class="mono">Creative Designer<br>Dhaka, Bangladesh · open to work</p>
-    <h1>Samprity<br>Haque</h1>
+    <div class="namerow">
+      <h1>Samprity<br>Haque</h1>
+      <a class="note hero-note" href="Samprity_Haque_CV.pdf" download="Samprity_Haque_CV.pdf" aria-label="Download resume (PDF)">
+        <svg class="clip" viewBox="0 0 20 44" aria-hidden="true"><path d="M6 30V9a4 4 0 0 1 8 0v24a7 7 0 0 1-14 0V12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="tag">PDF · 1 file</span>
+        <strong>My resume</strong>
+        <span class="sub">Download <em>↓</em></span>
+      </a>
+    </div>
     <p class="body">I'm a <span class="hl">creative designer</span> who loves exploring ideas and turning them into visuals. I'm drawn to good design, interesting stories, and experimenting with different creative directions.</p>
-    <a class="resume" href="Samprity_Haque_CV.pdf" download="Samprity_Haque_CV.pdf"><span>Download resume</span><b>↓</b></a>
   </section>
 
   <div class="label"><h2>The work</h2><span class="mono" id="count"></span></div>
