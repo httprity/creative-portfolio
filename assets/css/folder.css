@@ -1,0 +1,43 @@
+/* The project folder: tab, back, three sheets of real work, and a flap that opens.
+   Set --c for the folder colour and --on for its text. Used on the home page and case studies. */
+
+.folder{display:block;width:100%;text-align:left;text-decoration:none;color:var(--on,var(--ink));-webkit-tap-highlight-color:transparent}
+.folder span,.folder .fbox{display:block}
+.fbox{--in:clamp(16px,1.7vw,26px);position:relative;aspect-ratio:1.24;perspective:1500px;transition:transform var(--move) var(--ease)}
+.back,.front,.ftab{background:var(--grain),var(--c)}
+.fbox .ftab{position:absolute;left:0;bottom:calc(100% - 1px);width:46%;max-width:210px;height:34px;padding:8px 0 0 var(--in);font-size:15px;font-weight:500;line-height:1.4;-webkit-mask:var(--tab) 0 0/100% 100% no-repeat;mask:var(--tab) 0 0/100% 100% no-repeat;filter:brightness(.95)}
+.fbox .back{position:absolute;inset:0;border-radius:0 16px 16px 16px;filter:brightness(.95)}
+.sheet{position:absolute;left:13%;right:13%;top:7%;aspect-ratio:1.2;border-radius:4px;overflow:hidden;background:#fff;border:4px solid #fff;outline:1px solid rgba(25,24,23,.1);transition:transform var(--move) var(--ease)}
+.sheet img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.sheet.s1{transform:rotate(-5deg) translateX(-7%)}
+.sheet.s2{transform:rotate(4deg) translateX(7%)}
+.sheet.s3{transform:rotate(-1deg)}
+.big-folder .sheet{left:9%;right:9%;top:6%;aspect-ratio:1.36;border-width:5px}
+.big-folder .front{min-height:29%}
+.fbox .front{position:absolute;inset:auto 0 0;min-height:36%;padding:var(--in);border-radius:10px 10px 16px 16px;display:flex;align-items:last baseline;justify-content:space-between;gap:8px 16px;transform-origin:50% 100%;box-shadow:0 -1px 0 rgba(255,255,255,.4),0 -8px 18px rgba(56,36,47,.13);transition:transform var(--move) var(--ease)}
+.fname{font-family:var(--serif);font-size:clamp(25px,2.2vw,32px);line-height:1.08;letter-spacing:-.01em}
+.big-folder .fname{font-size:clamp(32px,3.5vw,52px)}
+.fmeta{font-size:16px;line-height:1.4;margin-top:5px}
+.fopen{flex:none;font-size:16px;font-weight:500;line-height:1.4;padding-bottom:2px;border-bottom:1.5px solid currentColor}
+.big-folder .fopen{padding:11px 22px;border:1.5px solid currentColor;border-radius:999px;transition:background var(--quick),color var(--quick)}
+
+/* open: the flap tips forward and the work rises */
+.folder:hover .fbox,.folder:focus-visible .fbox,.folder.open .fbox{transform:translateY(-4px)}
+.folder:hover .front,.folder:focus-visible .front,.folder.open .front{transform:rotateX(-13deg)}
+.folder:hover .sheet.s1,.folder:focus-visible .sheet.s1,.folder.open .sheet.s1{transform:rotate(-8deg) translate(-9%,-9%)}
+.folder:hover .sheet.s2,.folder:focus-visible .sheet.s2,.folder.open .sheet.s2{transform:rotate(7deg) translate(9%,-9%)}
+.folder:hover .sheet.s3,.folder:focus-visible .sheet.s3,.folder.open .sheet.s3{transform:rotate(-1deg) translateY(-9%)}
+.big-folder.folder:hover .fopen,.big-folder.folder:focus-visible .fopen{background:var(--on,var(--ink));color:var(--c)}
+.folder:focus-visible{outline-offset:14px;border-radius:14px}
+.folder:active .fbox{transform:none}
+/* sheets settle into the folder as it scrolls into view */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .sheet{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  @keyframes settle{from{translate:0 7%}}
+}}
+
+@media (max-width:560px){
+  .big-folder .fbox{aspect-ratio:1.08}
+  .big-folder .front{flex-wrap:wrap}
+  .big-folder .sheet{aspect-ratio:1.25}
+}
