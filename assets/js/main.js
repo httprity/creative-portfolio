@@ -5,16 +5,16 @@ const $ = s => document.querySelector(s);
 $("#count").textContent = `${PROJECTS.length} carousels · ${PROJECTS.reduce((a,p)=>a+p.slides.length,0)} slides`;
 
 // folders
+// folder previews use the light copies in thumbs/, or the full slide if there is none
+const preview = src => `<img src="${src.replace(/([^/]+)\.\w+$/,"thumbs/$1.webp")}" onerror="this.onerror=null;this.src='${src}'" alt="" loading="lazy">`;
 $("#folders").innerHTML = PROJECTS.map(p => `
-  <button class="folder" data-id="${p.id}" style="--c:${p.color}" aria-label="Open ${p.name} carousel">
-    <div class="fbox"><div class="back"></div>
-      <div class="sheet s1"><img src="${p.slides[1][0]}" alt="" loading="lazy"></div>
-      <div class="sheet s2"><img src="${p.slides[2][0]}" alt="" loading="lazy"></div>
-      <div class="sheet s3"><img src="${p.slides[0][0]}" alt="" loading="lazy"></div>
-      <div class="front"><span class="chip">${p.slides.length} slides</span><span class="chip">open ↗</span></div>
-    </div>
-    <div class="fname">${p.name}</div>
-    <div class="fmeta">${p.tag}${p.ig?"":" · Facebook"}</div>
+  <button class="folder" data-id="${p.id}" style="--c:${p.color}" aria-haspopup="dialog">
+    <span class="fbox"><span class="ftab">${p.slides.length} slides</span><span class="back"></span>
+      <span class="sheet s1">${preview(p.slides[1][0])}</span>
+      <span class="sheet s2">${preview(p.slides[2][0])}</span>
+      <span class="sheet s3">${preview(p.slides[0][0])}</span>
+      <span class="front"><span><span class="fname">${p.name}</span><span class="fmeta">${p.tag}${p.ig?"":" · Facebook"}</span></span><span class="fopen">Open</span></span>
+    </span>
   </button>`).join("");
 
 const likes = {};
@@ -115,7 +115,7 @@ function renderFeed(){ $("#feed").innerHTML = PROJECTS.map(postHTML).join(""); d
 renderFeed();
 
 document.querySelectorAll(".toggle button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".toggle button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});
+  document.querySelectorAll(".toggle button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});
   const feed = b.dataset.view==="feed";
   $("#feed").classList.toggle("on",feed); $("#folders").classList.toggle("off",feed);
   if(feed) document.querySelectorAll("#feed .post").forEach(el=>el.querySelector(".track").dispatchEvent(new Event("scroll")));
@@ -123,17 +123,20 @@ document.querySelectorAll(".toggle button").forEach(b=>b.onclick=()=>{
 
 // modal
 const modal = $("#modal"), inner = $("#modalInner");
-let current = null;
+let current = null, opener = null;
 function openPost(id){
   const p = PROJECTS.find(x=>x.id===id); if(!p) return;
+  opener = document.querySelector(`.folder[data-id="${id}"]`); opener.classList.add("open");
+  modal.setAttribute("aria-label", p.name + " carousel"); $("#page").inert = $("#bar").inert = true;
   inner.innerHTML = postHTML(p) + `<p class="hint">← → to swipe · double-click to like · esc to close</p>`;
   current = inner.querySelector(".post"); wire(current);
   modal.classList.add("on"); modal.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
   history.replaceState(null,"","#"+id);
   modal.querySelector(".close").focus();
 }
-function closePost(){ modal.classList.remove("on"); modal.setAttribute("aria-hidden","true"); document.body.style.overflow=""; current=null; history.replaceState(null,"",location.pathname); }
-document.querySelectorAll(".folder").forEach(f=>f.onclick=()=>openPost(f.dataset.id));
+function closePost(){ modal.classList.remove("on"); modal.setAttribute("aria-hidden","true"); document.body.style.overflow=""; current=null; history.replaceState(null,"",location.pathname);
+  $("#page").inert = $("#bar").inert = false; opener.classList.remove("open"); opener.focus({preventScroll:true}); }
+document.querySelectorAll(".folder[data-id]").forEach(f=>f.onclick=()=>openPost(f.dataset.id));
 modal.querySelector(".close").onclick = closePost;
 modal.addEventListener("click",e=>{ if(e.target===modal) closePost(); });
 
@@ -150,3 +153,13 @@ addEventListener("keydown",e=>{
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2200); }
 
 if(location.hash) openPost(location.hash.slice(1));
+
+// navigation: mark the section being read
+const links = [...document.querySelectorAll('.bar li a[href^="#"]')];
+const parts = links.map(a => document.querySelector(a.getAttribute("href")));
+function mark(){
+  const at = scrollY + innerHeight >= document.documentElement.scrollHeight - 4 ? parts.length-1
+    : parts.reduce((n,s,i)=>s.getBoundingClientRect().top < innerHeight*.4 ? i : n, -1);
+  links.forEach((a,i)=>i===at ? a.setAttribute("aria-current","true") : a.removeAttribute("aria-current"));
+}
+addEventListener("scroll", mark, {passive:true}); addEventListener("resize", mark); mark();
